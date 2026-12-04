@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Vowel Heist — a word game</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><span class="brand-mark">V</span><span class="brand-name">THE VOWEL HEIST</span></div>
+    <div class="hud" id="hud">
+      <div class="hud-item"><span class="hud-label">SCORE</span><span class="hud-value" id="hud-score">0</span></div>
+      <div class="hud-item"><span class="hud-label">STREAK</span><span class="hud-value" id="hud-streak">0</span></div>
+      <div class="hud-item"><span class="hud-label">LOCKPICKS</span><span class="hud-value picks" id="hud-picks">&#9679;&#9679;&#9679;</span></div>
+    </div>
+  </header>
+
+  <main id="stage">
+    <!-- TITLE / HOW TO PLAY -->
+    <section id="screen-title" class="screen">
+      <p class="kicker">A WORD GAME IN TEN WORDS</p>
+      <h1>The vowels<br>have been <span class="gold">stolen.</span></h1>
+      <p class="tagline">Somebody emptied every vowel out of the vault. Read the
+        consonant skeleton, name the word, and crack the safe.</p>
+
+      <div class="howto">
+        <h2>How to play</h2>
+        <ol>
+          <li><b>Read the skeleton.</b> Each word shows only its consonants — <span class="mono">BTTRFL</span> — plus a clue and its category.</li>
+          <li><b>Type the full word</b> and press <b>Enter</b>. Crack it before the 30-second fuse burns out.</li>
+          <li><b>Stuck?</b> Buy a vowel back for 15 points (<b>H</b>), or skip the word for one lockpick (<b>S</b>).</li>
+          <li><b>Three wrong guesses or time-outs</b> and the heist is busted. Ten words, one score.</li>
+        </ol>
+        <p class="twist"><b>The twist:</b> the wordplay is the missing vowels. A skeleton like
+          <span class="mono">STRWBRY</span> is easy to see — but <span class="mono">CHMSTRY</span>
+          hides a whole science. Speed pays, streaks pay more, and every vowel you buy back
+          costs you the points you came to steal.</p>
+      </div>
+
+      <button class="btn big" id="btn-start">START THE HEIST</button>
+      <p class="controls-hint">Keyboard: type letters &middot; Enter to crack &middot; H buy a vowel &middot; S skip &middot; Mouse works too.</p>
+    </section>
+
+    <!-- PLAY -->
+    <section id="screen-play" class="screen hidden">
+      <div class="round-row">
+        <span id="round-label">WORD 1 / 10</span>
+        <div class="timer"><div id="timer-fill"></div></div>
+        <span id="timer-label">30s</span>
+      </div>
+      <p class="category" id="word-category">ANIMALS</p>
+      <p class="clue" id="word-clue">An insect with painted wings.</p>
+      <div class="skeleton" id="skeleton" aria-label="consonant skeleton"></div>
+      <p class="skeleton-note">Consonants shown &middot; gold slots are stolen vowels</p>
+      <input id="guess" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+             placeholder="type the word, press Enter" maxlength="20" aria-label="your guess">
+      <p class="feedback" id="feedback">&nbsp;</p>
+      <div class="actions">
+        <button class="btn" id="btn-hint">Buy a vowel &middot; 15 pts <span class="key">H</span></button>
+        <button class="btn ghost" id="btn-skip">Skip word &middot; 1 lockpick <span class="key">S</span></button>
+      </div>
+    </section>
+
+    <!-- END -->
+    <section id="screen-end" class="screen hidden">
+      <p class="kicker" id="end-kicker">HEIST COMPLETE</p>
+      <h1 id="end-title">The vault is open.</h1>
+      <p class="tagline" id="end-line">You cracked 8 of 10 words.</p>
+      <div class="stats">
+        <div class="stat"><span class="stat-value" id="end-score">287</span><span class="stat-label">SCORE</span></div>
+        <div class="stat"><span class="stat-value" id="end-cracked">8 / 10</span><span class="stat-label">CRACKED</span></div>
+        <div class="stat"><span class="stat-value" id="end-streak">5</span><span class="stat-label">BEST STREAK</span></div>
+      </div>
+      <p class="rank">Your rank: <b id="end-rank">Master Thief</b></p>
+      <button class="btn big" id="btn-again">PLAY AGAIN</button>
+      <p class="controls-hint">Enter plays again &middot; the next heist deals ten fresh words.</p>
+    </section>
+  </main>
+
+  <footer id="foot">
+    <span>The Vowel Heist — every word is missing its vowels. No network, no sign-up, just you and the vault.</span>
+  </footer>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

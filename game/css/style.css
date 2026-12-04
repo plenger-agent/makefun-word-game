@@ -1,0 +1,195 @@
+/* The Vowel Heist — vault at night: deep navy, gold loot, teal glass. */
+:root {
+  --navy: #141824;
+  --navy-2: #1d2334;
+  --panel: #20263a;
+  --line: #323a52;
+  --gold: #f5c542;
+  --gold-dim: #c9a227;
+  --teal: #4fd1c5;
+  --red: #ff6b6b;
+  --ink: #eef1f8;
+  --muted: #9aa3b8;
+  --tile: #2a3049;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--navy);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+}
+
+body {
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(245, 197, 66, 0.12), transparent 60%),
+    radial-gradient(700px 500px at -10% 110%, rgba(79, 209, 197, 0.10), transparent 60%),
+    var(--navy);
+}
+
+#app { max-width: 860px; margin: 0 auto; padding: 18px 22px 28px; }
+
+#topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 6px 2px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-mark {
+  width: 34px; height: 34px;
+  display: grid; place-items: center;
+  background: var(--gold); color: #1a1405;
+  font-weight: 900; font-size: 20px; border-radius: 8px;
+}
+.brand-name { font-weight: 800; letter-spacing: 0.14em; font-size: 15px; }
+
+.hud { display: flex; gap: 22px; }
+.hud-item { display: flex; flex-direction: column; align-items: flex-end; }
+.hud-label { font-size: 10px; letter-spacing: 0.18em; color: var(--muted); }
+.hud-value { font-size: 20px; font-weight: 800; }
+.hud-value.picks { color: var(--gold); letter-spacing: 0.2em; }
+
+#stage { padding: 26px 4px 10px; }
+.screen.hidden { display: none; }
+
+.kicker {
+  color: var(--teal);
+  font-weight: 700; letter-spacing: 0.22em; font-size: 12px;
+  margin: 4px 0 10px;
+}
+
+h1 {
+  font-size: 46px; line-height: 1.04;
+  margin: 0 0 14px; font-weight: 900; letter-spacing: -0.01em;
+}
+h1 .gold { color: var(--gold); }
+
+.tagline { font-size: 18px; line-height: 1.5; color: #d6dbe8; max-width: 620px; margin: 0 0 22px; }
+
+.howto {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 22px;
+  margin-bottom: 24px;
+}
+.howto h2 { margin: 0 0 10px; font-size: 15px; letter-spacing: 0.16em; color: var(--gold); }
+.howto ol { margin: 0; padding-left: 20px; line-height: 1.75; font-size: 15.5px; }
+.howto .twist { margin: 14px 0 0; line-height: 1.6; font-size: 15px; color: #d6dbe8; }
+.mono {
+  font-family: "Consolas", "SF Mono", Menlo, monospace;
+  background: var(--tile); border: 1px solid var(--line);
+  padding: 1px 7px; border-radius: 6px; letter-spacing: 0.12em;
+  font-weight: 700;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid var(--gold-dim);
+  background: var(--gold); color: #1a1405;
+  font: inherit; font-weight: 800;
+  padding: 12px 20px; border-radius: 10px;
+  cursor: pointer;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn:active { transform: translateY(1px); }
+.btn.big { font-size: 18px; padding: 15px 30px; }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn .key {
+  display: inline-block;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  border-radius: 4px; padding: 0 6px; margin-left: 6px;
+  font-size: 12px; font-weight: 700;
+}
+.btn.ghost .key { border-color: var(--muted); color: var(--muted); }
+
+.controls-hint { color: var(--muted); font-size: 13.5px; margin-top: 16px; }
+
+/* ---- play screen ---- */
+.round-row { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+#round-label { font-weight: 800; letter-spacing: 0.12em; font-size: 13px; white-space: nowrap; }
+.timer { flex: 1; height: 10px; background: var(--tile); border-radius: 6px; overflow: hidden; }
+#timer-fill { height: 100%; width: 100%; background: var(--teal); border-radius: 6px; }
+#timer-fill.low { background: var(--red); }
+#timer-label { font-weight: 800; font-size: 14px; min-width: 34px; text-align: right; }
+
+.category {
+  color: var(--teal); font-weight: 800; letter-spacing: 0.2em;
+  font-size: 12px; margin: 0 0 6px;
+}
+.clue { font-size: 21px; margin: 0 0 20px; font-weight: 600; }
+
+.skeleton { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; min-height: 58px; }
+.tile {
+  width: 52px; height: 58px;
+  display: grid; place-items: center;
+  background: var(--tile);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font-size: 28px; font-weight: 800;
+}
+.tile.vowel {
+  background: rgba(245, 197, 66, 0.14);
+  border: 2px dashed var(--gold);
+  color: var(--gold);
+}
+.tile.vowel.revealed { border-style: solid; background: rgba(245, 197, 66, 0.28); }
+.skeleton-note { color: var(--muted); font-size: 13px; margin: 0 0 18px; }
+
+#guess {
+  width: 100%;
+  font: inherit; font-size: 22px; font-weight: 700; letter-spacing: 0.06em;
+  color: var(--ink);
+  background: var(--navy-2);
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  padding: 13px 16px;
+}
+#guess:focus { outline: none; border-color: var(--gold); }
+#guess.shake { animation: shake 0.35s; border-color: var(--red); }
+#guess.good { border-color: var(--teal); }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-7px); }
+  75% { transform: translateX(7px); }
+}
+
+.feedback { min-height: 26px; font-size: 16px; font-weight: 700; margin: 12px 0 18px; }
+.feedback.good { color: var(--teal); }
+.feedback.bad { color: var(--red); }
+.feedback.info { color: var(--gold); }
+
+.actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* ---- end screen ---- */
+.stats { display: flex; gap: 16px; margin: 8px 0 18px; flex-wrap: wrap; }
+.stat {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+  padding: 16px 22px; min-width: 130px;
+}
+.stat-value { display: block; font-size: 32px; font-weight: 900; }
+.stat-label { font-size: 11px; letter-spacing: 0.18em; color: var(--muted); }
+.rank { font-size: 19px; margin: 0 0 24px; }
+.rank b { color: var(--gold); }
+
+#foot {
+  border-top: 1px solid var(--line);
+  margin-top: 30px; padding-top: 14px;
+  color: var(--muted); font-size: 13px;
+}
+
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 620px) {
+  h1 { font-size: 34px; }
+  .tile { width: 40px; height: 46px; font-size: 22px; }
+  .hud { gap: 12px; }
+}
